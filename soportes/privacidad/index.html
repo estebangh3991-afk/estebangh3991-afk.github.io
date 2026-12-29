@@ -12,22 +12,26 @@
 <p>Última actualización: 29 de diciembre de 2026</p>
 <h2>Qué datos usa</h2>
 <ul>
-<li>Las facturas que el usuario agrega (fotos o PDF) y sus datos: valor, concepto, fecha, reparto y nota.</li>
-<li>El correo de la cuenta de Google con la que inicia sesión, para saber en qué Drive guardar.</li>
-<li>El correo de la persona a la que el usuario decide dar acceso.</li>
+<li>Las facturas que el usuario agrega (fotos o PDF) y sus datos: comercio, ítems, valor, concepto, fecha, reparto y nota.</li>
+<li>Los pagos que registra: valor, fecha, nota y comprobante.</li>
+<li>El correo de la cuenta de Google con la que inicia sesión, para saber en qué Drive guardar y a qué grupo pertenece.</li>
+<li>Los correos de las personas a las que el usuario decide dar acceso, y quién agregó o cambió cada dato.</li>
 </ul>
 <h2>Dónde se guardan</h2>
-<p>En el celular del usuario y en su propio Google Drive. Soportes no tiene servidores: el desarrollador no recibe ni puede ver las facturas, los correos ni ningún otro dato.</p>
+<p>En el celular del usuario y en su propio Google Drive.</p>
+<p>Si el usuario crea un grupo o entra a uno, los datos de las facturas y los pagos, y los correos del grupo, se guardan también en Firebase, un servicio de Google en la nube, para que los demás los vean. Las fotos que agrega un colaborador pasan por Firebase y se borran de allí cuando la aplicación de quien administra las guarda en su Drive.</p>
+<p>Solo los integrantes del grupo pueden ver esos datos desde la aplicación. El desarrollador administra el proyecto de Firebase y técnicamente podría acceder a ellos; solo lo haría para resolver una falla o atender una solicitud del usuario.</p>
 <h2>Acceso a Google Drive</h2>
 <p>La aplicación pide únicamente el permiso <code>drive.file</code>, que le permite crear, ver, modificar y eliminar los archivos que ella misma crea. Lo usa para guardar las facturas y el resumen, y para compartir esa carpeta con la persona que el usuario elija. No puede ver otros archivos del Drive.</p>
 <p>El uso de la información recibida de las API de Google cumple la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de Datos del Usuario de los Servicios de API de Google</a>, incluidos los requisitos de uso limitado.</p>
 <h2>Con quién se comparten</h2>
-<p>Solo con las personas que el usuario autoriza desde la aplicación, en modo de solo lectura, o cuando él mismo comparte una factura. Los datos no se venden ni se usan para publicidad ni para entrenar modelos de inteligencia artificial.</p>
+<p>Solo con las personas que quien administra invita desde la aplicación, con permiso para ver o para agregar, o cuando él mismo comparte una factura. Los datos no se venden ni se usan para publicidad ni para entrenar modelos de inteligencia artificial.</p>
 <h2>Lectura de las facturas</h2>
 <p>El texto de las facturas se lee en el propio celular con ML Kit, de Google; las imágenes no se envían a ningún servidor para leerlas. ML Kit puede enviar a Google datos técnicos de rendimiento y uso, según <a href="https://developers.google.com/ml-kit/terms">sus términos</a>.</p>
 <h2>Cómo eliminar los datos</h2>
 <ul>
-<li>Al eliminar una factura en la aplicación, se borra del celular y va a la papelera de Drive.</li>
+<li>Al eliminar una factura en la aplicación, se borra de los celulares del grupo y va a la papelera de Drive. En Firebase queda marcada como eliminada.</li>
+<li>Para borrar del todo los datos de Firebase, escriba al correo de contacto.</li>
 <li>El usuario puede borrar en cualquier momento la carpeta «Gastos niños» de su Drive.</li>
 <li>El acceso de la aplicación se retira en <a href="https://myaccount.google.com/permissions">los permisos de la cuenta de Google</a>.</li>
 <li>Al desinstalar la aplicación se borran los datos guardados en el celular.</li>
